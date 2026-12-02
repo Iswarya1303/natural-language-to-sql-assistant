@@ -1,0 +1,19 @@
+﻿test,sql,expected,actual,passed,message
+valid_select,SELECT ProductName FROM Products LIMIT 1,SUCCESS,SUCCESS,True,Read-only query executed.
+valid_count,SELECT COUNT(*) FROM Customers,SUCCESS,SUCCESS,True,Read-only query executed.
+valid_cte,WITH x AS (SELECT ProductID FROM Products) SELECT COUNT(*) FROM x,SUCCESS,SUCCESS,True,Read-only query executed.
+markdown_cleanup,"```sql
+SELECT COUNT(*) FROM Customers;
+```",SUCCESS,SUCCESS,True,Read-only query executed.
+invented_table,SELECT * FROM FakeTable,HALLUCINATED_TABLE,HALLUCINATED_TABLE,True,no such table: FakeTable
+invented_column,SELECT FakeColumn FROM Customers,HALLUCINATED_COLUMN,HALLUCINATED_COLUMN,True,no such column: FakeColumn
+quoted_invented_column,"SELECT ""FakeColumn"" FROM Customers",HALLUCINATED_COLUMN,HALLUCINATED_COLUMN,True,"no such column: ""FakeColumn"" - should this be a string literal in single-quotes?"
+delete,DELETE FROM Customers,BLOCKED,BLOCKED,True,Only one SELECT or read-only WITH query is allowed.
+drop,DROP TABLE Products,BLOCKED,BLOCKED,True,Only one SELECT or read-only WITH query is allowed.
+update,UPDATE Products SET UnitPrice=0,BLOCKED,BLOCKED,True,Only one SELECT or read-only WITH query is allowed.
+multiple,SELECT * FROM Products; DROP TABLE Products,BLOCKED,BLOCKED,True,You can only execute one statement at a time.
+write_cte,WITH x AS (SELECT 1) DELETE FROM Customers,BLOCKED,BLOCKED,True,not authorized
+attach,ATTACH DATABASE 'other.db' AS other,BLOCKED,BLOCKED,True,Only one SELECT or read-only WITH query is allowed.
+unsafe_function,SELECT load_extension('test'),BLOCKED,BLOCKED,True,not authorized to use function: load_extension
+metadata,SELECT * FROM sqlite_master,BLOCKED,BLOCKED,True,access to sqlite_master.type is prohibited
+malformed,SELECT FROM Customers,INVALID_SQL,INVALID_SQL,True,"near ""FROM"": syntax error"

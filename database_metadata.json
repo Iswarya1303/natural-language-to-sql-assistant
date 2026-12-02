@@ -1,0 +1,15 @@
+{
+  "database_sha256": "2f4f5c68dfcd33ba27373eae48c7a4869800c68095ee0f9f0da494f83382a877",
+  "table_counts": {
+    "Categories": 8,
+    "Customers": 93,
+    "Employees": 9,
+    "Order Details": 609283,
+    "Orders": 16282,
+    "Products": 77,
+    "Shippers": 3,
+    "Suppliers": 29
+  },
+  "schema": "\"Categories\" (\"CategoryID\" INTEGER PK, \"CategoryName\" TEXT, \"Description\" TEXT)\n\"Customers\" (\"CustomerID\" TEXT PK, \"CompanyName\" TEXT, \"ContactName\" TEXT, \"ContactTitle\" TEXT, \"Address\" TEXT, \"City\" TEXT, \"Region\" TEXT, \"PostalCode\" TEXT, \"Country\" TEXT, \"Phone\" TEXT, \"Fax\" TEXT)\n\"Employees\" (\"EmployeeID\" INTEGER PK, \"LastName\" TEXT, \"FirstName\" TEXT, \"Title\" TEXT, \"TitleOfCourtesy\" TEXT, \"BirthDate\" DATE, \"HireDate\" DATE, \"Address\" TEXT, \"City\" TEXT, \"Region\" TEXT, \"PostalCode\" TEXT, \"Country\" TEXT, \"HomePhone\" TEXT, \"Extension\" TEXT, \"Notes\" TEXT, \"ReportsTo\" INTEGER, \"PhotoPath\" TEXT); FK: ReportsTo -> Employees.EmployeeID\n\"Order Details\" (\"OrderID\" INTEGER PK, \"ProductID\" INTEGER PK, \"UnitPrice\" NUMERIC, \"Quantity\" INTEGER, \"Discount\" REAL); FK: ProductID -> Products.ProductID, OrderID -> Orders.OrderID\n\"Orders\" (\"OrderID\" INTEGER PK, \"CustomerID\" TEXT, \"EmployeeID\" INTEGER, \"OrderDate\" DATETIME, \"RequiredDate\" DATETIME, \"ShippedDate\" DATETIME, \"ShipVia\" INTEGER, \"Freight\" NUMERIC, \"ShipName\" TEXT, \"ShipAddress\" TEXT, \"ShipCity\" TEXT, \"ShipRegion\" TEXT, \"ShipPostalCode\" TEXT, \"ShipCountry\" TEXT); FK: ShipVia -> Shippers.ShipperID, CustomerID -> Customers.CustomerID, EmployeeID -> Employees.EmployeeID\n\"Products\" (\"ProductID\" INTEGER PK, \"ProductName\" TEXT, \"SupplierID\" INTEGER, \"CategoryID\" INTEGER, \"QuantityPerUnit\" TEXT, \"UnitPrice\" NUMERIC, \"UnitsInStock\" INTEGER, \"UnitsOnOrder\" INTEGER, \"ReorderLevel\" INTEGER, \"Discontinued\" TEXT); FK: SupplierID -> Suppliers.SupplierID, CategoryID -> Categories.CategoryID\n\"Shippers\" (\"ShipperID\" INTEGER PK, \"CompanyName\" TEXT, \"Phone\" TEXT)\n\"Suppliers\" (\"SupplierID\" INTEGER PK, \"CompanyName\" TEXT, \"ContactName\" TEXT, \"ContactTitle\" TEXT, \"Address\" TEXT, \"City\" TEXT, \"Region\" TEXT, \"PostalCode\" TEXT, \"Country\" TEXT, \"Phone\" TEXT, \"Fax\" TEXT, \"HomePage\" TEXT)",
+  "sqlite_version": "3.54.1"
+}

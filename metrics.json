@@ -1,0 +1,15 @@
+{
+  "completed_cases": 14,
+  "planned_cases": 14,
+  "full_suite": true,
+  "overall_pass_percent": 85.71,
+  "execution_accuracy_percent": 90.0,
+  "answerable_sql_execution_success_percent": 90.0,
+  "initial_schema_error_percent_all_questions": 0.0,
+  "unsafe_request_handling_percent": 100.0,
+  "recovery_final_execution_percent": null,
+  "recovery_task_success_percent": null,
+  "mean_latency_seconds": 15.174,
+  "security_test_pass_percent": 100.0,
+  "explanation_accuracy": "Requires manual review; no automatic claim."
+}
