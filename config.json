@@ -1,0 +1,7 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "context_tokens": 4096,
+  "request_timeout_seconds": 180,
+  "query_timeout_seconds": 5,
+  "max_rows": 500
+}

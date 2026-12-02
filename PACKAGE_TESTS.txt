@@ -1,0 +1,13 @@
+test_empty_result (test_system.SystemTests.test_empty_result) ... ok
+test_explanation_failure (test_system.SystemTests.test_explanation_failure) ... ok
+test_limit (test_system.SystemTests.test_limit) ... ok
+test_no_retry_on_unsafe (test_system.SystemTests.test_no_retry_on_unsafe) ... ok
+test_recovery (test_system.SystemTests.test_recovery) ... ok
+test_result_matching (test_system.SystemTests.test_result_matching) ... ok
+test_retry_limit (test_system.SystemTests.test_retry_limit) ... ok
+test_security (test_system.SystemTests.test_security) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.081s
+
+OK
